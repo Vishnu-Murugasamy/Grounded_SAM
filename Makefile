@@ -38,6 +38,7 @@ endif
 	docker run --gpus all -it --rm --net=host --privileged \
 	-v /tmp/.X11-unix:/tmp/.X11-unix \
 	-v "${PWD}":/home/appuser/Grounded-Segment-Anything \
+	-v /media/hiwi/0012BF1212BF0C221/vishnu_murugasamy/AI-Agent/ai-agent-ros/overlay_ws/src/kairos_agent/scripts/transfer:/transfer \
 	-e DISPLAY=$DISPLAY \
 	--name=gsa \
 	--ipc=host -it gsa:v0

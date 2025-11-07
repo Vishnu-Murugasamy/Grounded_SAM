@@ -25,6 +25,11 @@ RUN python -m pip install --no-cache-dir wheel
 RUN python -m pip install --no-cache-dir --no-build-isolation -e GroundingDINO
 
 WORKDIR /home/appuser
-RUN pip install --no-cache-dir diffusers[torch]==0.15.1 opencv-python==4.7.0.72 \
-    pycocotools==2.0.6 matplotlib==3.5.3 \
-    onnxruntime==1.14.1 onnx==1.13.1 ipykernel==6.16.2 scipy gradio openai
+RUN pip uninstall -y accelerate || true && \
+    pip install --no-cache-dir \
+      diffusers==0.15.1 \
+      opencv-python==4.7.0.72 pycocotools==2.0.6 matplotlib==3.5.3 \
+      onnxruntime==1.14.1 onnx==1.13.1 ipykernel==6.16.2 scipy==1.10.1 \
+      gradio==3.50.2 openai==1.57.4 \
+      transformers==4.28.1 tokenizers==0.13.3 huggingface-hub==0.16.4 \
+      numpy==1.24.4
